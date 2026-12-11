@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Молодежь Карабаша</title>
+<meta name="description" content="Прототип сайта молодежной политики Карабашского городского округа">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#f3f5f4; --surface:#ffffff; --surface-2:#e8eeec; --ink:#172023; --muted:#56666a; --line:#d5dedb;
+  --copper:#b25a22; --copper-soft:#f3e2d6; --patina:#2f7f70; --patina-soft:#dcefea; --slag:#1d2a2e; --on-dark:#eef3f1;
+  --focus:#2f7f70;
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --body:"Golos Text","Segoe UI",Roboto,Arial,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11191b; --surface:#192427; --surface-2:#213034; --ink:#e7eeec; --muted:#9fb0b0; --line:#2c3c40;
+    --copper:#e08a52; --copper-soft:#3a2518; --patina:#6cc3b0; --patina-soft:#16322d; --slag:#0b1112; --on-dark:#eef3f1;
+    --focus:#6cc3b0; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11191b; --surface:#192427; --surface-2:#213034; --ink:#e7eeec; --muted:#9fb0b0; --line:#2c3c40;
+  --copper:#e08a52; --copper-soft:#3a2518; --patina:#6cc3b0; --patina-soft:#16322d; --slag:#0b1112; --on-dark:#eef3f1;
+  --focus:#6cc3b0; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px}
+h1,h2,h3{text-wrap:balance;margin:0}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.35rem,2.6vw,1.9rem);letter-spacing:-.01em}
+h3{font-size:1.08rem;font-weight:600}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--patina)}
+section{padding-block:56px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.sec-head p{margin:.4rem 0 0;color:var(--muted);max-width:60ch}
+
+/* demo banner */
+.demo{background:var(--copper-soft);color:var(--ink);font-size:.86rem;padding-block:8px}
+.demo .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.demo b{color:var(--copper)}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:1rem;line-height:1.1}
+.logo small{display:block;font-family:var(--body);font-weight:500;font-size:.72rem;color:var(--muted)}
+.mark{width:36px;height:36px;border-radius:10px;background:var(--copper);display:grid;place-items:center;color:#fff;font-family:var(--display);font-size:.8rem;flex:none}
+nav.main{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{text-decoration:none;font-size:.92rem;font-weight:500;padding:8px 12px;border-radius:999px;color:var(--muted)}
+nav.main a:hover{background:var(--surface-2);color:var(--ink)}
+.menu-btn{display:none;margin-left:auto;background:var(--surface-2);border:0;border-radius:10px;padding:8px 12px;font:inherit;color:var(--ink)}
+@media (max-width:860px){
+  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 20px;flex-direction:column}
+  nav.main.open{display:flex}
+  .menu-btn{display:block}
+}
+
+/* hero */
+.hero{background:var(--slag);color:var(--on-dark);padding-block:56px 0;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:#e89a63}
+.hero p.lead{font-size:1.1rem;color:#c8d6d3;max-width:52ch;margin:18px 0 26px}
+.quick{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer}
+.btn-copper{background:#d0763a;color:#fff}
+.btn-copper:hover{background:#b8612a}
+.btn-ghost{background:rgba(255,255,255,.08);color:var(--on-dark);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{background:rgba(255,255,255,.06);border-radius:var(--r);padding:16px}
+.stat b{display:block;font-family:var(--display);font-size:1.7rem;color:#fff;font-variant-numeric:tabular-nums}
+.stat span{font-size:.86rem;color:#b9c9c6}
+.hills{display:block;width:100%;height:80px;margin-top:40px}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--patina);border-color:var(--patina);color:#fff}
+
+/* events */
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.ev{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px}
+.ev .date{display:flex;align-items:baseline;gap:8px}
+.ev .date b{font-family:var(--display);font-size:1.6rem;color:var(--copper);font-variant-numeric:tabular-nums}
+.ev .date span{font-size:.9rem;color:var(--muted)}
+.ev p{margin:0;color:var(--muted);font-size:.93rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.tag{font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--patina-soft);color:var(--patina)}
+.tag.past{background:var(--surface-2);color:var(--muted)}
+.tag.ex{background:var(--copper-soft);color:var(--copper)}
+
+/* navigator */
+.navi{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
+.filters{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:16px;position:sticky;top:84px}
+.filters label.t{font-size:.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.filters input[type=search]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.opp-list{display:flex;flex-direction:column;gap:10px}
+.opp{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:start}
+.opp p{margin:0;color:var(--muted);font-size:.93rem;grid-column:1/2}
+.opp .lvl{font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.lvl.m{background:var(--copper-soft);color:var(--copper)}
+.lvl.r{background:var(--patina-soft);color:var(--patina)}
+.lvl.f{background:var(--surface-2);color:var(--ink)}
+.opp .meta{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
+.opp .meta a{color:var(--patina);font-weight:600}
+.count{font-size:.9rem;color:var(--muted)}
+@media (max-width:860px){.navi{grid-template-columns:1fr}.filters{position:static}}
+
+/* places */
+.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.place{background:var(--surface);border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.place .ph{height:110px;display:grid;place-items:end start;padding:12px;color:#fff;font-family:var(--display);font-size:.8rem}
+.place .body{padding:14px 16px 16px}
+.place p{margin:.35rem 0 0;color:var(--muted);font-size:.92rem}
+
+/* council + forms */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.steps{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:12px}
+.steps li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.steps li .n{width:32px;height:32px;border-radius:50%;background:var(--patina);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem}
+form{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:.85rem;font-weight:600}
+.field input,.field select,.field textarea{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.field textarea{min-height:90px;resize:vertical}
+.ok{background:var(--patina-soft);color:var(--patina);border-radius:10px;padding:12px 14px;font-weight:500}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+
+/* monitoring */
+.mon{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+@media (max-width:860px){.mon{grid-template-columns:1fr}}
+.bar-row{display:grid;grid-template-columns:minmax(120px,210px) 1fr 40px;gap:10px;align-items:center;font-size:.9rem}
+.bar{height:12px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--patina)}
+.bar i.low{background:var(--copper)}
+.bars{display:flex;flex-direction:column;gap:10px}
+.num{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.kpi b{font-family:var(--display);font-size:1.5rem;display:block;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.86rem;color:var(--muted)}
+.note{font-size:.82rem;color:var(--muted);margin-top:12px}
+
+footer{background:var(--slag);color:#b9c9c6;padding-block:36px;font-size:.9rem}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer h3{color:#fff;font-size:.95rem;margin-bottom:8px}
+footer p{margin:.2rem 0}
+footer .sel{user-select:all;color:#fff}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo"><div class="wrap"><b>Прототип</b><span>Макет сайта разработан в рамках выпускной квалификационной работы (ЮУТУ, 2026). Не является официальным ресурсом администрации Карабашского городского округа. Формы работают в демонстрационном режиме.</span></div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mark">МК</span><span>Молодежь Карабаша<small>молодежная политика округа</small></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Меню</button>
+    <nav class="main" id="mainNav">
+      <a href="#afisha">Афиша</a>
+      <a href="#navigator">Навигатор</a>
+      <a href="#places">Места</a>
+      <a href="#volunteer">Волонтерам</a>
+      <a href="#council">Молодежный совет</a>
+      <a href="#monitoring">Опрос</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow" style="color:#8fd1c2">Карабашский городской округ · 14–35 лет</div>
+      <h1 style="margin-top:12px">Возможности <em>здесь</em>,<br>в городе меди</h1>
+      <p class="lead">События, гранты, работа, волонтерство и Молодежный совет в одном месте. Найди свое дело в Карабаше и предложи, что изменить в городе.</p>
+      <div class="quick">
+        <a class="btn btn-copper" href="#navigator">Найти возможность</a>
+        <a class="btn btn-ghost" href="#volunteer">Стать волонтером</a>
+        <a class="btn btn-ghost" href="#idea">Предложить идею</a>
+      </div>
+    </div>
+    <div class="stats" aria-label="Карабаш в цифрах">
+      <div class="stat"><b>≈ 2,2 тыс.</b><span>молодых жителей 14–35 лет</span></div>
+      <div class="stat"><b>350</b><span>мест в кластере «Профессионалитета»</span></div>
+      <div class="stat"><b>70+</b><span>участников субботника «Сила Урала» в августе 2026</span></div>
+      <div class="stat"><b>300 тыс. ₽</b><span>в год — план грантового фонда конкурса «Мой Карабаш»</span></div>
+    </div>
+  </div>
+  <svg class="hills" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 80 L0 52 C120 30 200 40 290 26 C380 12 450 44 560 34 C650 26 700 6 790 14 C880 22 960 44 1060 30 C1120 22 1160 30 1200 34 L1200 80 Z" fill="#2a3a3e"/>
+    <path d="M0 80 L0 64 C150 50 260 62 400 54 C540 46 640 66 780 58 C900 51 1040 66 1200 56 L1200 80 Z" fill="var(--bg)"/>
+  </svg>
+</div>
+
+<main>
+<section id="afisha">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Афиша</div><h2>События для молодежи</h2><p>Мероприятия округа и партнеров. Прошедшие события остаются в архиве.</p></div>
+      <div class="chips" role="group" aria-label="Фильтр событий" id="evFilter"></div>
+    </div>
+    <div class="events" id="events"></div>
+    <p class="note">Метка «пример» — событие, предложенное в рамках программы «Молодежь Карабаша» на 2027–2029 годы.</p>
+  </div>
+</section>
+
+<section id="navigator" style="background:var(--surface-2)">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Навигатор возможностей</div><h2>Что доступно тебе</h2><p>Меры поддержки, конкурсы и программы муниципального, регионального и федерального уровня. Выбери возраст и интересы.</p></div></div>
+    <div class="navi">
+      <div class="filters">
+        <div><label class="t" for="q">Поиск</label><input type="search" id="q" placeholder="грант, работа, волонтер…"></div>
+        <div><div class="t" style="font-size:.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Возраст</div><div class="chips" id="ageFilter"></div></div>
+        <div><div class="t" style="font-size:.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Направление</div><div class="chips" id="catFilter"></div></div>
+      </div>
+      <div>
+        <div class="count" id="count" aria-live="polite"></div>
+        <div class="opp-list" id="opps" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="places">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Места</div><h2>Где собирается молодежь</h2><p>Площадки для творчества, спорта, учебы и встреч.</p></div></div>
+    <div class="places" id="placeList"></div>
+  </div>
+</section>
+
+<section id="volunteer" style="background:var(--surface-2)">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">Волонтерский штаб «Добрый Карабаш»</div>
+      <h2 style="margin-top:6px">Помогай городу вместе с нами</h2>
+      <p style="color:var(--muted);max-width:55ch">Штаб работает вместе с Волонтерским центром РМК «Сила Урала». Все часы учитываются в электронной волонтерской книжке на Добро.рф.</p>
+      <ol class="steps">
+        <li><span class="n">1</span><div><b>Зарегистрируйся на Добро.рф</b><br><span style="color:var(--muted)">Это нужно для учета часов и участия во всероссийских программах.</span></div></li>
+        <li><span class="n">2</span><div><b>Выбери направление</b><br><span style="color:var(--muted)">Экология, события, помощь пожилым и семьям участников СВО, патриотика.</span></div></li>
+        <li><span class="n">3</span><div><b>Приходи на первую встречу</b><br><span style="color:var(--muted)">В молодежном пространстве центра «Созвездие».</span></div></li>
+      </ol>
+      <p style="margin-top:16px"><a href="https://dobro.ru" target="_blank" rel="noopener" style="color:var(--patina);font-weight:600">Открыть Добро.рф ↗</a></p>
+    </div>
+    <div class="panel">
+      <h3>Заявка волонтера</h3>
+      <form id="volForm" novalidate>
+        <div class="field"><label for="vName">Имя и фамилия</label><input id="vName" required value="Анна Смирнова"></div>
+        <div class="field"><label for="vAge">Возраст</label><input id="vAge" type="number" min="14" max="35" required value="17"></div>
+        <div class="field"><label for="vDir">Направление</label>
+          <select id="vDir"><option>Экологическое</option><option>Событийное</option><option>Социальное</option><option>Патриотическое</option></select></div>
+        <button class="btn btn-copper" type="submit" style="align-self:start">Отправить заявку</button>
+        <div class="ok" id="volOk" hidden>Заявка сохранена (демонстрационный режим). В рабочей версии координатор штаба свяжется в течение трех дней.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="council">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">Молодежный совет при главе округа</div>
+      <h2 style="margin-top:6px">Твой голос в решениях города</h2>
+      <p style="color:var(--muted);max-width:55ch">15 молодых жителей от школ, техникума, предприятий и общественных объединений. Совет рассматривает проекты благоустройства, программы для молодежи и встречается с главой округа не реже раза в квартал. На каждое предложение дается ответ в течение 30 дней.</p>
+      <div class="kpis" style="margin-top:18px">
+        <div class="kpi"><b>15</b><span>членов совета</span></div>
+        <div class="kpi"><b>4+</b><span>заседания в год</span></div>
+        <div class="kpi"><b>30 дней</b><span>срок ответа на предложение</span></div>
+        <div class="kpi"><b>2 года</b><span>срок полномочий состава</span></div>
+      </div>
+    </div>
+    <div class="panel" id="idea">
+      <h3>Предложить идею</h3>
+      <p style="color:var(--muted);margin:.3rem 0 0;font-size:.93rem">Идеи попадают на заседание Молодежного совета. Лучшие можно подать на конкурс «Мой Карабаш».</p>
+      <form id="ideaForm" novalidate>
+        <div class="field"><label for="iTopic">Тема</label>
+          <select id="iTopic"><option>Благоустройство</option><option>Спорт</option><option>Творчество и досуг</option><option>Экология и туризм</option><option>Работа и учеба</option></select></div>
+        <div class="field"><label for="iText">Идея</label><textarea id="iText" required>Установить уличные тренажеры и освещение у озера Серебры, чтобы можно было заниматься вечером.</textarea></div>
+        <button class="btn btn-copper" type="submit" style="align-self:start">Отправить в совет</button>
+        <div class="ok" id="ideaOk" hidden>Идея сохранена (демонстрационный режим). В рабочей версии она появится в повестке ближайшего заседания.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="monitoring" style="background:var(--surface-2)">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Ежегодный мониторинг</div><h2>Как молодежь оценивает жизнь в округе</h2><p>Результаты анкетирования публикуются каждый год. Оценки по пятибалльной шкале.</p></div></div>
+    <div class="mon">
+      <div class="panel"><div class="bars" id="bars"></div><p class="note">Данные анкетирования 120 молодых жителей, проведенного в рамках выпускной квалификационной работы.</p></div>
+      <div class="kpis">
+        <div class="kpi"><b style="color:var(--copper)">58 %</b><span>планируют уехать в ближайшие 5 лет</span></div>
+        <div class="kpi"><b style="color:var(--patina)">46 %</b><span>готовы вернуться при наличии работы и жилья</span></div>
+        <div class="kpi"><b>17 %</b><span>участвовали в волонтерстве за год</span></div>
+        <div class="kpi"><b>12 %</b><span>знают о грантах для молодежи</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><h3>Молодежь Карабаша</h3><p>Прототип сайта молодежной политики Карабашского городского округа.</p><p>Разработан в рамках ВКР Н. А. Подгорбунских, ОУ ВО «Южно-Уральский технологический университет», 2026.</p></div>
+    <div><h3>Контакты (пример)</h3><p>Главный специалист по молодежной политике</p><p>Адрес: <span class="sel">г. Карабаш, центр «Созвездие»</span></p></div>
+    <div><h3>Мы в сети</h3><p>Сообщество «ВКонтакте»</p><p>Канал в мессенджере MAX</p></div>
+  </div>
+</footer>
+
+<script>
+const EVENTS=[
+ {d:"24",m:"июля 2026",t:"Открытие памп-трека «РМК Экстрим»",p:"Центральная площадь, День города. Мастер-классы по самокату и BMX.",c:"Спорт",past:true},
+ {d:"24",m:"авг. 2026",t:"Субботник на ул. Гагарина",p:"С Волонтерским центром РМК «Сила Урала»: 70+ участников, 250 мешков мусора.",c:"Волонтерство",past:true},
+ {d:"1",m:"сент. 2026",t:"Открытие кластера «Профессионалитета»",p:"Карабашский филиал Каслинского промышленно-гуманитарного техникума.",c:"Учеба и работа",past:true},
+ {d:"4",m:"сент. 2026",t:"Фестиваль «Челябинская область – большая семья»",p:"Городской фестиваль для семей и молодежи.",c:"Культура",past:true},
+ {d:"4",m:"окт. 2026",t:"Закрытие мотосезона",p:"Встреча мотоклубов и любителей мототехники.",c:"Спорт",past:false},
+ {d:"17",m:"окт. 2026",t:"Экскурсия «Эко-Карабаш»",p:"Экологический маршрут по городу: природа, история и перемены Карабаша.",c:"Волонтерство",past:false,ex:true},
+ {d:"25",m:"окт. 2026",t:"Школа проектного актива",p:"Как написать заявку на грант: от идеи до бюджета. Молодежное пространство.",c:"Учеба и работа",past:false,ex:true},
+ {d:"14",m:"нояб. 2026",t:"Экскурсия на АО «Карабашмедь»",p:"Профориентационный день для школьников 8–11 классов.",c:"Учеба и работа",past:false,ex:true}
+];
+const OPPS=[
+ {t:"Конкурс молодежных инициатив «Мой Карабаш»",p:"Гранты от 20 до 50 тыс. ₽ на проекты в благоустройстве, спорте, творчестве, экологии.",lvl:"m",ages:["14–17","18–24","25–35"],cat:"Гранты",link:null,ex:true},
+ {t:"«Трудовое лето»",p:"Временная работа для подростков в июне – августе вместе с Центром занятости населения г. Карабаша.",lvl:"m",ages:["14–17"],cat:"Работа",link:null},
+ {t:"Металлургический кластер «Профессионалитета»",p:"Металлургия цветных металлов, сварочное производство, аналитический контроль. Практика на «Карабашмеди».",lvl:"r",ages:["14–17","18–24"],cat:"Учеба",link:null},
+ {t:"Целевое обучение в вузах",p:"Поступление по договору с предприятием округа с гарантией трудоустройства после выпуска.",lvl:"m",ages:["14–17","18–24"],cat:"Учеба",link:null,ex:true},
+ {t:"Молодежный совет при главе округа",p:"Набор в состав совета: участвуй в решениях по благоустройству и молодежным программам.",lvl:"m",ages:["14–17","18–24","25–35"],cat:"Участие",link:"#council"},
+ {t:"Региональный проект «Своя атмосфера»",p:"Создание молодежных пространств в муниципалитетах Челябинской области.",lvl:"r",ages:["18–24","25–35"],cat:"Гранты",link:null},
+ {t:"Росмолодежь.Гранты",p:"Всероссийский конкурс молодежных проектов для физических лиц и организаций.",lvl:"f",ages:["14–17","18–24","25–35"],cat:"Гранты",link:"https://grants.myrosmol.ru"},
+ {t:"Добро.рф",p:"Волонтерские проекты, электронная книжка волонтера, конкурсы добровольческих инициатив.",lvl:"f",ages:["14–17","18–24","25–35"],cat:"Волонтерство",link:"https://dobro.ru"},
+ {t:"«Россия – страна возможностей»",p:"Конкурсы и проекты платформы для школьников, студентов и специалистов.",lvl:"f",ages:["14–17","18–24","25–35"],cat:"Участие",link:"https://rsv.ru"},
+ {t:"«Движение первых»",p:"Первичные отделения в школах округа: проекты, конкурсы, форумы.",lvl:"f",ages:["14–17"],cat:"Участие",link:"https://будьвдвижении.рф"},
+ {t:"Поддержка молодых семей и жилье",p:"Консультации по государственным программам и покупке жилья в районе «Новый Карабаш».",lvl:"m",ages:["25–35"],cat:"Жилье",link:null,ex:true}
+];
+const PLACES=[
+ {t:"Центр культурного развития «Созвездие»",p:"Творческие студии, кружки и секции. Здесь откроется молодежное пространство.",bg:"linear-gradient(135deg,#2f7f70,#1d4d45)",tag:"культура"},
+ {t:"Памп-трек «РМК Экстрим»",p:"Трасса для самокатов, BMX, скейтбордов и велосипедов на центральной площади.",bg:"linear-gradient(135deg,#c26a2f,#7e3d17)",tag:"спорт"},
+ {t:"Аллея ветеранов",p:"Площадки для отдыха и спорта, место городских фестивалей.",bg:"linear-gradient(135deg,#4a6a70,#2a3d42)",tag:"город"},
+ {t:"Карабашский филиал техникума",p:"Кластер «Профессионалитета» на 350 мест: современные мастерские и лаборатории.",bg:"linear-gradient(135deg,#3b5b8a,#243956)",tag:"учеба"}
+];
+const SURVEY=[["Условия для спорта",4.1],["Досуговая инфраструктура",3.8],["Благоустройство города",3.6],["Культурные мероприятия",3.5],["Трудоустройство по специальности",2.4],["Информированность о поддержке",2.5],["Влияние на решения власти",2.2]];
+const LVL={m:"Карабаш",r:"Челябинская обл.",f:"Россия"};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function chips(el,items,state,key,multi,cb){
+  el.innerHTML=items.map(i=>`<button class="chip" type="button" data-v="${esc(i)}" aria-pressed="${state[key]===i}">${esc(i)}</button>`).join("");
+  el.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const v=b.dataset.v;state[key]=state[key]===v&&multi?null:v;
+    el.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.v===state[key]));cb();});
+}
+const ev={cat:"Все"};
+function renderEvents(){
+  const list=EVENTS.filter(e=>ev.cat==="Все"||e.c===ev.cat).sort((a,b)=>a.past-b.past);
+  document.getElementById("events").innerHTML=list.map(e=>`<article class="ev"><div class="date"><b>${e.d}</b><span>${e.m}</span></div><h3>${esc(e.t)}</h3><p>${esc(e.p)}</p><div class="tags"><span class="tag">${e.c}</span>${e.past?'<span class="tag past">прошло</span>':''}${e.ex?'<span class="tag ex">пример</span>':''}</div></article>`).join("");
+}
+chips(document.getElementById("evFilter"),["Все","Спорт","Волонтерство","Культура","Учеба и работа"],ev,"cat",false,renderEvents);
+renderEvents();
+
+const nv={age:null,cat:null};
+function renderOpps(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  const list=OPPS.filter(o=>(!nv.age||o.ages.includes(nv.age))&&(!nv.cat||o.cat===nv.cat)&&(!q||(o.t+" "+o.p+" "+o.cat).toLowerCase().includes(q)));
+  document.getElementById("count").textContent=`Найдено: ${list.length}`;
+  document.getElementById("opps").innerHTML=list.length?list.map(o=>`<article class="opp"><h3>${esc(o.t)}</h3><span class="lvl ${o.lvl}">${LVL[o.lvl]}</span><p>${esc(o.p)}</p><div class="meta"><span>Возраст: ${o.ages.join(", ")}</span><span>${o.cat}</span>${o.ex?'<span style="color:var(--copper)">предлагается программой</span>':''}${o.link?`<a href="${o.link}" ${o.link.startsWith("http")?'target="_blank" rel="noopener"':''}>Подробнее ${o.link.startsWith("http")?'↗':''}</a>`:''}</div></article>`).join(""):'<div class="panel">Ничего не нашлось. Сбросьте фильтры или измените запрос.</div>';
+}
+chips(document.getElementById("ageFilter"),["14–17","18–24","25–35"],nv,"age",true,renderOpps);
+chips(document.getElementById("catFilter"),["Гранты","Работа","Учеба","Волонтерство","Участие","Жилье"],nv,"cat",true,renderOpps);
+document.getElementById("q").addEventListener("input",renderOpps);
+renderOpps();
+
+document.getElementById("placeList").innerHTML=PLACES.map(p=>`<article class="place"><div class="ph" style="background:${p.bg}">${p.tag}</div><div class="body"><h3>${esc(p.t)}</h3><p>${esc(p.p)}</p></div></article>`).join("");
+document.getElementById("bars").innerHTML=SURVEY.map(([n,v])=>`<div class="bar-row"><span>${n}</span><div class="bar"><i class="${v<3?'low':''}" style="width:${v/5*100}%"></i></div><span class="num">${v.toFixed(1).replace(".",",")}</span></div>`).join("");
+
+function demoForm(id,ok){const f=document.getElementById(id);f.addEventListener("submit",e=>{e.preventDefault();if(!f.checkValidity()){f.reportValidity();return;}document.getElementById(ok).hidden=false;});}
+demoForm("volForm","volOk");demoForm("ideaForm","ideaOk");
+const mb=document.getElementById("menuBtn"),mn=document.getElementById("mainNav");
+mb.addEventListener("click",()=>{const o=mn.classList.toggle("open");mb.setAttribute("aria-expanded",o);});
+mn.addEventListener("click",e=>{if(e.target.tagName==="A"){mn.classList.remove("open");mb.setAttribute("aria-expanded","false");}});
+</script>
+
+</body>
+</html>
